@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murugan Tea Kadai — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chai: #c1440e;
+    --gold: #f5a623;
+    --cream: #fdf6ec;
+    --dark: #1a0a00;
+    --text: #3b1f0a;
+    --card: #fff9f2;
+    --border: #e8d5b0;
+    --muted: #9a7050;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    padding: 40px 20px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(193,68,14,.35) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* decorative dots */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(245,166,35,.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(245,166,35,.5);
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .shop-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 9vw, 56px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -1px;
+  }
+
+  .shop-name span { color: var(--gold); }
+
+  .shop-tagline {
+    color: #b09070;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px auto 0;
+    max-width: 180px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-divider::before,
+  .hero-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--gold); opacity: .35;
+  }
+  .hero-divider span { color: var(--gold); font-size: 16px; }
+
+  /* ── CONTACT BAR ── */
+  .contact-bar {
+    background: var(--chai);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+  }
+  .contact-bar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 20px 16px 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab.active, .tab:hover {
+    background: var(--chai);
+    color: #fff;
+    border-color: var(--chai);
+  }
+
+  /* ── SECTIONS ── */
+  .section { padding: 26px 16px 0; display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+  .section-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* ── GRID ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 480px) {
+    .menu-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ── CARD ── */
+  .menu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    animation: fadeUp .45s ease both;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .menu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(193,68,14,.12); }
+  .menu-card:active { transform: scale(.97); }
+
+  .menu-card:nth-child(1) { animation-delay: .04s; }
+  .menu-card:nth-child(2) { animation-delay: .09s; }
+  .menu-card:nth-child(3) { animation-delay: .14s; }
+  .menu-card:nth-child(4) { animation-delay: .19s; }
+  .menu-card:nth-child(5) { animation-delay: .24s; }
+  .menu-card:nth-child(6) { animation-delay: .29s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── CARD IMAGE ── */
+  .card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    background: #e8d5b0;
+  }
+
+  /* image loading shimmer */
+  .card-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: linear-gradient(90deg, #f0e4ce 25%, #fdf0df 50%, #f0e4ce 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+  .card-img-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .4s;
+  }
+  .card-img-wrap img.loaded { opacity: 1; }
+  .card-img-wrap img:not(.loaded) { opacity: 0; }
+
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ── CARD BODY ── */
+  .card-body { padding: 10px 12px 13px; }
+
+  .card-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 9px;
+  }
+  .card-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--chai);
+  }
+
+  /* veg dot indicator */
+  .badge-veg {
+    width: 16px; height: 16px;
+    border: 1.5px solid #2e7d32;
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .badge-veg::after {
+    content: '';
+    width: 7px; height: 7px;
+    background: #2e7d32;
+    border-radius: 50%;
+  }
+  .badge-nonveg {
+    width: 16px; height: 16px;
+    border: 1.5px solid #c62828;
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .badge-nonveg::after {
+    content: '';
+    width: 7px; height: 7px;
+    background: #c62828;
+    border-radius: 50%;
+  }
+
+  /* ── WIDE CARD (specials / meals) ── */
+  .menu-wide {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .menu-wide .card-img-wrap {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    aspect-ratio: auto;
+  }
+  .menu-wide .card-img-wrap img {
+    border-radius: 12px;
+  }
+  .menu-wide .card-body {
+    flex: 1;
+    padding: 6px 12px 6px 0;
+  }
+
+  /* ── FLOATING BUTTONS ROW ── */
+  .float-btns {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+    align-items: center;
+  }
+
+  .order-float {
+    background: #25d366;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 13px 20px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 28px rgba(37,211,102,.4);
+    letter-spacing: .3px;
+    white-space: nowrap;
+    text-decoration: none;
+    animation: wpulse 2.5s infinite;
+  }
+  @keyframes wpulse {
+    0%,100% { box-shadow: 0 8px 28px rgba(37,211,102,.4); }
+    50%      { box-shadow: 0 8px 40px rgba(37,211,102,.65); }
+  }
+
+  .review-float {
+    background: #fff;
+    color: #3c4043;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 13px 18px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    letter-spacing: .2px;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .g-stars { display: flex; gap: 1px; }
+  .g-stars span { color: #fbbc04; font-size: 12px; }
+
+  /* ── FOOTER ── */
+  .info-footer {
+    margin: 32px 16px 100px;
+    background: var(--dark);
+    border-radius: 22px;
+    padding: 26px;
+    color: #b09070;
+    font-size: 13px;
+  }
+  .info-footer h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .info-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hero">
+  <div class="hero-badge">Est. 2005 · Chennai</div>
+  <div class="shop-name">Murugan <span>Tea</span> Kadai</div>
+  <div class="shop-tagline">Freshly brewed · Made with love</div>
+  <div class="hero-divider"><span>✦</span></div>
+</div>
+
+<div class="contact-bar">
+  <a href="tel:+919876543210">📞 +91 98765 43210</a>
+  <a href="#">📍 Anna Nagar, Chennai</a>
+  <a href="#">⏰ 6AM – 10PM</a>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('tea',this)">Teas</button>
+  <button class="tab" onclick="showTab('snacks',this)">Snacks</button>
+  <button class="tab" onclick="showTab('meals',this)">Meals</button>
+  <button class="tab" onclick="showTab('specials',this)">Specials</button>
+</div>
+
+<!-- ── TEA SECTION ── -->
+<div class="section active" id="tea">
+  <div class="section-title">Our Teas</div>
+  <div class="section-subtitle">Freshly brewed every cup</div>
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=400&q=80&fit=crop" alt="Cutting Chai" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Cutting Chai</div>
+        <div class="card-desc">Classic strong tea, half glass</div>
+        <div class="card-footer"><div class="card-price">₹10</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=80&fit=crop" alt="Filter Coffee" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Filter Coffee</div>
+        <div class="card-desc">South Indian decoction style</div>
+        <div class="card-footer"><div class="card-price">₹15</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&q=80&fit=crop" alt="Masala Tea" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Masala Tea</div>
+        <div class="card-desc">Ginger, cardamom, spiced</div>
+        <div class="card-footer"><div class="card-price">₹20</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80&fit=crop" alt="Lemon Tea" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Lemon Tea</div>
+        <div class="card-desc">Fresh lemon, light &amp; tangy</div>
+        <div class="card-footer"><div class="card-price">₹18</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80&fit=crop" alt="Milk Tea" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Milk Tea</div>
+        <div class="card-desc">Full milk, rich &amp; creamy</div>
+        <div class="card-footer"><div class="card-price">₹20</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=400&q=80&fit=crop" alt="Iced Tea" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Iced Tea</div>
+        <div class="card-desc">Cold brew, refreshing</div>
+        <div class="card-footer"><div class="card-price">₹30</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── SNACKS SECTION ── -->
+<div class="section" id="snacks">
+  <div class="section-title">Snacks</div>
+  <div class="section-subtitle">Freshly made daily</div>
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80&fit=crop" alt="Veg Puff" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Veg Puff</div>
+        <div class="card-desc">Crispy, potato masala filled</div>
+        <div class="card-footer"><div class="card-price">₹15</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&q=80&fit=crop" alt="Bread Omelette" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Bread Omelette</div>
+        <div class="card-desc">2 eggs, toasted bread</div>
+        <div class="card-footer"><div class="card-price">₹40</div><div class="badge-nonveg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80&fit=crop" alt="Veg Sandwich" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Veg Sandwich</div>
+        <div class="card-desc">Grilled, chutney, veggies</div>
+        <div class="card-footer"><div class="card-price">₹35</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80&fit=crop" alt="Bonda" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Bonda</div>
+        <div class="card-desc">Hot, spicy potato bonda</div>
+        <div class="card-footer"><div class="card-price">₹10</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80&fit=crop" alt="Murukku" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Murukku</div>
+        <div class="card-desc">Crispy rice flour snack</div>
+        <div class="card-footer"><div class="card-price">₹10</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=80&fit=crop" alt="Egg Puff" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Egg Puff</div>
+        <div class="card-desc">Whole egg, puff pastry</div>
+        <div class="card-footer"><div class="card-price">₹20</div><div class="badge-nonveg"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── MEALS SECTION ── -->
+<div class="section" id="meals">
+  <div class="section-title">Meals &amp; Tiffin</div>
+  <div class="section-subtitle">Home-style cooking</div>
+  <div class="menu-grid">
+
+    <div class="menu-card menu-wide">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80&fit=crop" alt="Full Meals" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Full Meals</div>
+        <div class="card-desc">Rice, sambar, rasam, kootu, papad, pickle &amp; payasam</div>
+        <div class="card-footer"><div class="card-price">₹80</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card menu-wide">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&q=80&fit=crop" alt="Idli" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Idli (2 pcs)</div>
+        <div class="card-desc">Soft idli with sambar &amp; 2 chutneys</div>
+        <div class="card-footer"><div class="card-price">₹30</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card menu-wide">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&q=80&fit=crop" alt="Dosa" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Dosa</div>
+        <div class="card-desc">Plain / Masala dosa with chutneys</div>
+        <div class="card-footer"><div class="card-price">₹40 / ₹55</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card menu-wide">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80&fit=crop" alt="Upma" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Upma</div>
+        <div class="card-desc">Rava upma with coconut chutney</div>
+        <div class="card-footer"><div class="card-price">₹30</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── SPECIALS SECTION ── -->
+<div class="section" id="specials">
+  <div class="section-title">Chef's Specials</div>
+  <div class="section-subtitle">Available limited quantity</div>
+  <div class="menu-grid">
+
+    <div class="menu-card menu-wide">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1561339429-18e0d2bb3b14?w=400&q=80&fit=crop" alt="Chai Combo" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Special Kadai Chai Combo</div>
+        <div class="card-desc">Masala chai + 2 bondas + 1 veg puff — our bestseller!</div>
+        <div class="card-footer"><div class="card-price">₹45</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card menu-wide">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=400&q=80&fit=crop" alt="Morning Combo" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Morning Combo</div>
+        <div class="card-desc">Filter coffee + idli (2) + chutney — perfect breakfast</div>
+        <div class="card-footer"><div class="card-price">₹50</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+    <div class="menu-card menu-wide">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=80&fit=crop" alt="Office Lunch Box" onload="this.classList.add('loaded')">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Office Lunch Box</div>
+        <div class="card-desc">Full meals packed — pre-order by 11AM, ready 1PM</div>
+        <div class="card-footer"><div class="card-price">₹90</div><div class="badge-veg"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER INFO -->
+<div class="info-footer">
+  <h3>Find Us</h3>
+  <div class="info-row"><span class="info-icon">🏠</span><span>No. 12, 4th Cross Street, Anna Nagar, Chennai – 600040</span></div>
+  <div class="info-row"><span class="info-icon">⏰</span><span>Monday – Sunday: 6:00 AM to 10:00 PM</span></div>
+  <div class="info-row"><span class="info-icon">📞</span><span>+91 98765 43210</span></div>
+  <div class="info-row"><span class="info-icon">💳</span><span>Cash &amp; UPI accepted (GPay, PhonePe, Paytm)</span></div>
+</div>
+
+<!-- FLOATING BUTTONS ROW -->
+<div class="float-btns">
+
+  <!-- WhatsApp Order -->
+  <!-- <a class="order-float" href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20order%20from%20your%20menu" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.555 4.121 1.524 5.855L.057 23.976l6.266-1.433A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.002-1.371l-.357-.212-3.718.851.871-3.63-.233-.371A9.794 9.794 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+    </svg>
+    Order
+  </a> -->
+
+  <!-- Google Review -->
+  <a class="review-float" href="https://www.google.com/search?sca_esv=eafbc91c2287ff45&hl=en-IN&gl=in&sxsrf=ANbL-n6-uIHuLr5qIk8sXPBxhteN6IQ6tA:1774856753186&q=3635%2BRMW+Murugan+Tea+Shop,+40,+Nerkundram+Pathai,+Dharan+Singh+Colony,+Vadapalani,+Chennai,+Tamil+Nadu+600026&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOeICoZW7z2MX1-cbNwCMwkqTbZVB10zs_XdBo68N60eURud0s-0g7Gmx_1ZujhS-1BmVfwx3fIbPO_yIHQ99yerCS-SUpGS8uQzwO7Z99hzr0GjHxw%3D%3D&sa=X&ved=2ahUKEwj53bPSkMeTAxUCaHADHeAHKgwQrrQLegQIHRAA&biw=1440&bih=778&dpr=2#lrd=0x3a5266c02e6d7f41:0xa757d05681f7af68,3,,,," target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24">
+      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+    </svg>
+    <div>
+      <div style="font-size:12px;line-height:1">Rate Us</div>
+      <div class="g-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
